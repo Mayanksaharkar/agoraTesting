@@ -6,7 +6,6 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { useNavigate } from 'react-router-dom';
 import { Shield } from 'lucide-react';
-import UserLayout from '@/components/UserLayout';
 
 export default function UserChangePassword() {
   const { toast } = useToast();
@@ -34,7 +33,7 @@ export default function UserChangePassword() {
   };
 
   return (
-    <UserLayout>
+    <>
       <header className="border-b border-border glass sticky top-0 z-40">
         <div className="px-6 h-16 flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg gold-gradient flex items-center justify-center">
@@ -71,6 +70,6 @@ export default function UserChangePassword() {
           </div>
         </div>
       </main>
-    </UserLayout>
+    </>
   );
 }

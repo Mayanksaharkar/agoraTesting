@@ -13,7 +13,6 @@ import IncomingCallNotification from '@/components/IncomingCallNotification';
 import AvailabilityToggle from '@/components/AvailabilityToggle';
 import { useIncomingCalls } from '@/hooks/useIncomingCalls';
 import { useAvailability } from '@/hooks/useAvailability';
-import AstrologerSidebar from '@/components/AstrologerSidebar';
 
 interface Session {
   _id: string;
@@ -117,12 +116,7 @@ export default function AstrologerDashboard() {
   };
 
   return (
-    <div className="flex min-h-screen bg-background">
-      {/* Sidebar */}
-      <AstrologerSidebar />
-
-      {/* Main Content */}
-      <div className="flex-1">
+    <div className="flex-1">
         {/* Header */}
         <header className="border-b border-border glass sticky top-0 z-40">
           <div className="px-6 h-16 flex items-center justify-between">
@@ -252,7 +246,6 @@ export default function AstrologerDashboard() {
             timeout={30}
           />
         )}
-      </div>
     </div>
   );
 }

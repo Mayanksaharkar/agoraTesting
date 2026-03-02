@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useCallback, useEffect } fr
 import { authApi } from '@/services/api';
 import { connectSocket, disconnectSocket } from '@/services/socket';
 
-export type UserRole = 'astrologer' | 'user';
+export type UserRole = 'astrologer' | 'user' | 'admin' | 'seller';
 
 interface AuthUser {
   _id: string;
@@ -108,11 +108,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const data = loginRole === 'astrologer'
         ? await authApi.loginAstrologer(email, password)
+        : loginRole === 'admin'
+        ? await authApi.loginAdmin(email, password)
         : await authApi.loginUser(email, password);
 
       const userData: AuthUser = {
-        _id: data.user?._id || data.astrologer?._id || '',
-        name: data.user?.fullName || data.astrologer?.personalDetails?.name || '',
+        _id: data.user?._id || data.astrologer?._id || data.admin?.id || '',
+        name: data.user?.fullName || data.astrologer?.personalDetails?.name || data.admin?.name || '',
         email,
         role: loginRole,
         avatar: data.user?.avatar || data.astrologer?.personalDetails?.profilePicture || undefined,

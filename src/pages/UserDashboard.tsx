@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import SessionCard from '@/components/SessionCard';
-import UserSidebar from '@/components/UserSidebar';
 
 interface LiveSession {
   _id: string;
@@ -78,14 +77,9 @@ export default function UserDashboard() {
   );
 
   return (
-    <div className="flex min-h-screen bg-background">
-      {/* Sidebar */}
-      <UserSidebar />
-
-      {/* Main Content */}
-      <div className="flex-1">
-        {/* Header */}
-        <header className="border-b border-border glass sticky top-0 z-40">
+    <div className="flex-1">
+      {/* Header */}
+      <header className="border-b border-border glass sticky top-0 z-40">
           <div className="px-6 h-16 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div>
@@ -138,7 +132,7 @@ export default function UserDashboard() {
         ) : (
           <>
             {/* Remedy Flow Demo Section */}
-            <div className="mb-8 p-6 rounded-xl border border-border bg-secondary">
+            {/* <div className="mb-8 p-6 rounded-xl border border-border bg-secondary">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-xl font-semibold text-foreground mb-2">
@@ -186,7 +180,7 @@ export default function UserDashboard() {
                   <div className="text-muted-foreground">Starting ₹799</div>
                 </div>
               </div>
-            </div>
+            </div> */}
             
             {/* Live Sessions Grid */}
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -200,8 +194,7 @@ export default function UserDashboard() {
             </div>
           </>
         )}
-        </main>
-      </div>
+      </main>
     </div>
   );
 }

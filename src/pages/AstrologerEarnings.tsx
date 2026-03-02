@@ -16,7 +16,6 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import AstrologerLayout from '@/components/AstrologerLayout';
 
 interface EarningsSummary {
   totalEarnings: number;
@@ -222,7 +221,7 @@ export default function AstrologerEarnings() {
   };
 
   return (
-    <AstrologerLayout>
+    <>
       {/* Header */}
       <header className="border-b border-border glass sticky top-0 z-40">
         <div className="px-6 h-16 flex items-center justify-between">
@@ -602,6 +601,6 @@ export default function AstrologerEarnings() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </AstrologerLayout>
+    </>
   );
 }
