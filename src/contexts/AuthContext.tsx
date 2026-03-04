@@ -110,11 +110,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         ? await authApi.loginAstrologer(email, password)
         : loginRole === 'admin'
         ? await authApi.loginAdmin(email, password)
+        : loginRole === 'seller'
+        ? await authApi.loginSeller(email, password)
         : await authApi.loginUser(email, password);
 
       const userData: AuthUser = {
-        _id: data.user?._id || data.astrologer?._id || data.admin?.id || '',
-        name: data.user?.fullName || data.astrologer?.personalDetails?.name || data.admin?.name || '',
+        _id: data.user?._id || data.astrologer?._id || data.admin?.id || data.seller?.id || '',
+        name: data.user?.fullName || data.astrologer?.personalDetails?.name || data.admin?.name || data.seller?.fullname || '',
         email,
         role: loginRole,
         avatar: data.user?.avatar || data.astrologer?.personalDetails?.profilePicture || undefined,

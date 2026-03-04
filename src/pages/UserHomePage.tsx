@@ -10,7 +10,8 @@ const quickActions = [
   { icon: Phone, label: 'Call Astrologer', path: '/user/astrologers', color: 'text-green-500' },
   { icon: Video, label: 'Video Call', path: '/user/astrologers', color: 'text-blue-500' },
   { icon: MessageCircle, label: 'Chat', path: '/user/chat', color: 'text-purple-500' },
-  { icon: BookOpen, label: 'Daily Horoscope', path: '/user/horoscope', color: 'text-yellow-500' },
+  { icon: Sparkles, label: 'AI Astrologer', path: '/user/ai-astrologer', color: 'text-primary' },
+  { icon: BookOpen, label: 'Free Services', path: '/user/horoscope', color: 'text-yellow-500' },
   { icon: Calendar, label: 'Kundali', path: '/user/kundali', color: 'text-orange-500' },
   { icon: ShoppingBag, label: 'Shop', path: '/user/shop', color: 'text-pink-500' },
 ];

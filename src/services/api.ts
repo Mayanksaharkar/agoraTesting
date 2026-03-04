@@ -42,6 +42,12 @@ export const authApi = {
       method: 'POST',
       body: JSON.stringify({ email, password }),
     }),
+
+  loginSeller: (email: string, password: string) =>
+    request<any>('/api/v1/seller/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    }),
 };
 
 // Astrologer

@@ -76,6 +76,8 @@ const ProductDetailPage = lazy(() => import("./pages/ProductDetailPage"));
 const CartPage = lazy(() => import("./pages/CartPage"));
 const DailyHoroscopePage = lazy(() => import("./pages/DailyHoroscopePage"));
 const KundaliPage = lazy(() => import("./pages/KundaliPage"));
+const AiAstrologersListPage = lazy(() => import("./pages/AiAstrologersListPage"));
+const AiAstrologerPage = lazy(() => import("./pages/AiAstrologerPage"));
 const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
 const UserSettingsPage = lazy(() => import("./pages/UserSettingsPage"));
 const OrderHistoryPage = lazy(() => import("./pages/OrderHistoryPage"));
@@ -217,6 +219,8 @@ function AppRoutes() {
       <Route path="/user/orders" element={<ProtectedRoute requiredRole="user"><UserLayout><OrderHistoryPage /></UserLayout></ProtectedRoute>} />
       <Route path="/user/horoscope" element={<ProtectedRoute requiredRole="user"><UserLayout><DailyHoroscopePage /></UserLayout></ProtectedRoute>} />
       <Route path="/user/kundali" element={<ProtectedRoute requiredRole="user"><UserLayout><KundaliPage /></UserLayout></ProtectedRoute>} />
+      <Route path="/user/ai-astrologer" element={<ProtectedRoute requiredRole="user"><UserLayout><AiAstrologersListPage /></UserLayout></ProtectedRoute>} />
+      <Route path="/user/ai-astrologer/chat" element={<ProtectedRoute requiredRole="user"><UserLayout><AiAstrologerPage /></UserLayout></ProtectedRoute>} />
       <Route path="/user/notifications" element={<ProtectedRoute requiredRole="user"><UserLayout><NotificationsPage /></UserLayout></ProtectedRoute>} />
       <Route path="/user/settings" element={<ProtectedRoute requiredRole="user"><UserLayout><UserSettingsPage /></UserLayout></ProtectedRoute>} />
 

@@ -39,8 +39,9 @@ export default function UserSidebar() {
     {
       title: 'Astrology',
       items: [
-        { label: 'Daily Horoscope', icon: <Sun className="w-5 h-5" />, path: '/user/horoscope' },
+        { label: 'Free Services', icon: <Sun className="w-5 h-5" />, path: '/user/horoscope' },
         { label: 'Kundali', icon: <Calendar className="w-5 h-5" />, path: '/user/kundali' },
+        { label: 'AI Astrologer', icon: <Sparkles className="w-5 h-5" />, path: '/user/ai-astrologer', badge: 'New' },
         { label: 'Remedies', icon: <Sparkles className="w-5 h-5" />, path: '/user/remedies' },
       ],
     },

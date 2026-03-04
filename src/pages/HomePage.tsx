@@ -17,7 +17,7 @@ const services = [
   { icon: <Phone className="w-8 h-8" />, title: 'Voice Call', desc: 'Talk to astrologers on call', color: 'from-blue-500/20 to-blue-600/10' },
   { icon: <Video className="w-8 h-8" />, title: 'Video Call', desc: 'Face-to-face consultations', color: 'from-purple-500/20 to-purple-600/10' },
   { icon: <MessageCircle className="w-8 h-8" />, title: 'Chat', desc: 'Text based consultation', color: 'from-green-500/20 to-green-600/10' },
-  { icon: <Sun className="w-8 h-8" />, title: 'Daily Horoscope', desc: 'Free daily predictions', color: 'from-yellow-500/20 to-yellow-600/10' },
+  { icon: <Sun className="w-8 h-8" />, title: 'Free Services', desc: 'Free daily predictions', color: 'from-yellow-500/20 to-yellow-600/10' },
   { icon: <Sparkles className="w-8 h-8" />, title: 'Remedies', desc: 'Personalized spiritual remedies', color: 'from-pink-500/20 to-pink-600/10' },
   { icon: <ShoppingBag className="w-8 h-8" />, title: 'Astro Shop', desc: 'Gemstones, yantras & more', color: 'from-orange-500/20 to-orange-600/10' },
 ];
@@ -159,7 +159,7 @@ export default function HomePage() {
       {/* Zodiac Bar */}
       <section className="py-10 px-4">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-2xl font-bold font-display text-center mb-6">Daily Horoscope</h2>
+          <h2 className="text-2xl font-bold font-display text-center mb-6">Free Services</h2>
           <div className="flex flex-wrap justify-center gap-3">
             {zodiacSigns.map(z => (
               <button key={z} onClick={() => navigate('/horoscope')}
@@ -214,7 +214,7 @@ export default function HomePage() {
           <div>
             <h4 className="font-semibold mb-3">Quick Links</h4>
             <div className="space-y-2 text-sm text-muted-foreground">
-              <p className="cursor-pointer hover:text-foreground">Daily Horoscope</p>
+              <p className="cursor-pointer hover:text-foreground">Free Services</p>
               <p className="cursor-pointer hover:text-foreground">Kundali</p>
               <p className="cursor-pointer hover:text-foreground">Remedies</p>
               <p className="cursor-pointer hover:text-foreground">Astro Shop</p>
