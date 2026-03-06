@@ -153,7 +153,7 @@ GET /api/user/remedies/bookings/my-bookings
 ### **🔧 Production Setup:**
 ```bash
 # Environment Variables Needed:
-REACT_APP_API_URL=http://localhost:3000
+REACT_APP_API_URL=http://localhost:5000
 REACT_APP_PAYMENT_KEY=your_payment_gateway_key
 
 # Build for Production:

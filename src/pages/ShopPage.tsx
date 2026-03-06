@@ -1,11 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Filter, Star, ShoppingCart, Heart, ChevronDown } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Search, Star, ShoppingCart, Heart, SlidersHorizontal } from 'lucide-react';
 
 const categories = ['All', 'Gemstones', 'Rudraksha', 'Yantra', 'Bracelet', 'Pendant', 'Pooja Kit', 'Books'];
 
@@ -22,6 +17,13 @@ const products = [
   { id: 'p10', name: 'Gauri Shankar Rudraksha', category: 'Rudraksha', price: 4500, originalPrice: 6000, rating: 4.6, reviews: 34, image: '🔴', seller: 'Sacred Store', inStock: true, tag: 'Premium' },
   { id: 'p11', name: 'Vastu Correction Kit', category: 'Pooja Kit', price: 1599, originalPrice: 2499, rating: 4.3, reviews: 67, image: '🏠', seller: 'Pooja Bhandar', inStock: true, tag: '' },
   { id: 'p12', name: 'Rose Quartz Healing Bracelet', category: 'Bracelet', price: 750, originalPrice: 1100, rating: 4.5, reviews: 189, image: '🩷', seller: 'Crystal World', inStock: true, tag: '' },
+];
+
+const sortOptions = [
+  { value: 'popular', label: 'Most Popular' },
+  { value: 'rating', label: 'Highest Rated' },
+  { value: 'price-low', label: 'Price: Low to High' },
+  { value: 'price-high', label: 'Price: High to Low' },
 ];
 
 export default function ShopPage() {
@@ -47,90 +49,94 @@ export default function ShopPage() {
   };
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-5">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold font-display">Astro Shop</h1>
-          <p className="text-muted-foreground text-sm">Authentic gemstones, rudraksha, yantras & more</p>
+          <h1 className="text-xl font-bold font-display text-emerald-950">Astro Shop</h1>
+          <p className="text-emerald-500 text-sm">Authentic gemstones, rudraksha, yantras & more</p>
         </div>
-        <Button variant="outline" onClick={() => navigate('/user/cart')} className="relative">
-          <ShoppingCart className="w-4 h-4 mr-2" /> Cart
-          <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-primary text-primary-foreground text-xs flex items-center justify-center">3</span>
-        </Button>
+        <button onClick={() => navigate('/user/cart')}
+          className="relative flex items-center gap-2 px-4 py-2 rounded-lg border border-emerald-200 text-emerald-700 hover:bg-emerald-50 text-sm font-medium transition-colors">
+          <ShoppingCart className="w-4 h-4" /> Cart
+          <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-emerald-600 text-white text-xs flex items-center justify-center">3</span>
+        </button>
       </div>
 
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-          <Input placeholder="Search products..." className="pl-10" value={search} onChange={e => setSearch(e.target.value)} />
+          <Search className="absolute left-3 top-2.5 w-4 h-4 text-emerald-400" />
+          <input placeholder="Search products..." value={search} onChange={e => setSearch(e.target.value)}
+            className="w-full pl-10 pr-4 py-2 rounded-lg border border-emerald-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent placeholder:text-emerald-300" />
         </div>
-        <Select value={sortBy} onValueChange={setSortBy}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Sort by" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="popular">Most Popular</SelectItem>
-            <SelectItem value="rating">Highest Rated</SelectItem>
-            <SelectItem value="price-low">Price: Low to High</SelectItem>
-            <SelectItem value="price-high">Price: High to Low</SelectItem>
-          </SelectContent>
-        </Select>
+        <div className="relative">
+          <SlidersHorizontal className="absolute left-3 top-2.5 w-4 h-4 text-emerald-400 pointer-events-none" />
+          <select value={sortBy} onChange={e => setSortBy(e.target.value)}
+            className="appearance-none pl-10 pr-8 py-2 rounded-lg border border-emerald-200 bg-white text-sm text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+            {sortOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+        </div>
       </div>
 
       {/* Categories */}
-      <div className="flex gap-2 overflow-x-auto pb-2">
+      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
         {categories.map(cat => (
-          <Button key={cat} variant={category === cat ? 'default' : 'outline'} size="sm"
-            onClick={() => setCategory(cat)} className="shrink-0">{cat}</Button>
+          <button key={cat} onClick={() => setCategory(cat)}
+            className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
+              category === cat
+                ? 'bg-emerald-600 text-white'
+                : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+            }`}>{cat}</button>
         ))}
       </div>
 
       {/* Product Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
         {filtered.map(product => (
-          <Card key={product.id} className="cursor-pointer hover:border-primary/50 transition-all group overflow-hidden"
+          <div key={product.id}
+            className="rounded-xl border border-emerald-100 bg-white cursor-pointer hover:shadow-md hover:border-emerald-200 transition-all group overflow-hidden"
             onClick={() => navigate(`/user/shop/${product.id}`)}>
-            <CardContent className="p-0">
-              <div className="relative bg-muted/30 p-6 flex items-center justify-center">
-                <span className="text-5xl">{product.image}</span>
-                <button className="absolute top-3 right-3 p-1.5 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background transition-colors"
-                  onClick={e => toggleWishlist(product.id, e)}>
-                  <Heart className={`w-4 h-4 ${wishlist.includes(product.id) ? 'fill-red-500 text-red-500' : 'text-muted-foreground'}`} />
-                </button>
-                {product.tag && (
-                  <Badge className="absolute top-3 left-3 text-[10px]">{product.tag}</Badge>
-                )}
-                {!product.inStock && (
-                  <div className="absolute inset-0 bg-background/60 flex items-center justify-center">
-                    <Badge variant="destructive">Out of Stock</Badge>
-                  </div>
-                )}
-              </div>
-              <div className="p-4">
-                <p className="text-xs text-muted-foreground">{product.seller}</p>
-                <p className="font-medium text-sm mt-1 line-clamp-2 group-hover:text-primary transition-colors">{product.name}</p>
-                <div className="flex items-center gap-1 mt-1.5">
-                  <Star className="w-3.5 h-3.5 fill-yellow-500 text-yellow-500" />
-                  <span className="text-xs font-medium">{product.rating}</span>
-                  <span className="text-xs text-muted-foreground">({product.reviews})</span>
+            <div className="relative bg-emerald-50/60 p-5 flex items-center justify-center aspect-square">
+              <span className="text-4xl md:text-5xl">{product.image}</span>
+              <button className="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white transition-colors shadow-sm"
+                onClick={e => toggleWishlist(product.id, e)}>
+                <Heart className={`w-4 h-4 ${wishlist.includes(product.id) ? 'fill-red-500 text-red-500' : 'text-emerald-400'}`} />
+              </button>
+              {product.tag && (
+                <span className="absolute top-2 left-2 bg-emerald-600 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">
+                  {product.tag}
+                </span>
+              )}
+              {!product.inStock && (
+                <div className="absolute inset-0 bg-white/70 flex items-center justify-center">
+                  <span className="bg-red-500 text-white text-xs font-medium px-3 py-1 rounded-full">Out of Stock</span>
                 </div>
-                <div className="flex items-center gap-2 mt-2">
-                  <span className="text-lg font-bold">₹{product.price.toLocaleString()}</span>
-                  <span className="text-sm text-muted-foreground line-through">₹{product.originalPrice.toLocaleString()}</span>
-                  <Badge variant="secondary" className="text-[10px] text-green-600">
-                    {Math.round((1 - product.price / product.originalPrice) * 100)}% off
-                  </Badge>
-                </div>
+              )}
+            </div>
+            <div className="p-3">
+              <p className="text-[11px] text-emerald-500">{product.seller}</p>
+              <p className="font-medium text-sm mt-0.5 line-clamp-2 text-emerald-900 group-hover:text-emerald-700 transition-colors">{product.name}</p>
+              <div className="flex items-center gap-1 mt-1.5">
+                <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
+                <span className="text-xs font-medium text-emerald-800">{product.rating}</span>
+                <span className="text-[11px] text-emerald-400">({product.reviews})</span>
               </div>
-            </CardContent>
-          </Card>
+              <div className="flex items-center gap-2 mt-2 flex-wrap">
+                <span className="text-base font-bold text-emerald-900">₹{product.price.toLocaleString()}</span>
+                <span className="text-xs text-emerald-400 line-through">₹{product.originalPrice.toLocaleString()}</span>
+                <span className="text-[10px] font-medium text-green-600 bg-green-50 px-1.5 py-0.5 rounded">
+                  {Math.round((1 - product.price / product.originalPrice) * 100)}% off
+                </span>
+              </div>
+            </div>
+          </div>
         ))}
       </div>
 
       {filtered.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-muted-foreground">No products found. Try a different search or category.</p>
+        <div className="text-center py-16">
+          <p className="text-emerald-500 text-sm">No products found. Try a different search or category.</p>
         </div>
       )}
     </div>

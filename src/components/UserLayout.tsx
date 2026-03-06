@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import UserSidebar from './UserSidebar';
+import UserHeader from './UserHeader';
 
 interface UserLayoutProps {
   children: ReactNode;
@@ -7,11 +7,11 @@ interface UserLayoutProps {
 
 export default function UserLayout({ children }: UserLayoutProps) {
   return (
-    <div className="flex min-h-screen bg-background">
-      <UserSidebar />
-      <div className="flex-1">
+    <div className="min-h-screen bg-emerald-50/30">
+      <UserHeader />
+      <main className="max-w-7xl mx-auto">
         {children}
-      </div>
+      </main>
     </div>
   );
 }

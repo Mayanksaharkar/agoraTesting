@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   Sparkles, LogOut, Notebook, Shield, MessageCircle, Home, BookOpen, GraduationCap, Star,
-  User, Wallet, ShoppingBag, ShoppingCart, Bell, Sun, Calendar, Clock, Package, Settings, Video,
+  User, Wallet, ShoppingBag, ShoppingCart, Bell, Sun, Calendar, Clock, Package, Settings, Video, X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
@@ -21,7 +21,11 @@ interface NavSection {
   items: NavItem[];
 }
 
-export default function UserSidebar() {
+interface UserSidebarProps {
+  onClose?: () => void;
+}
+
+export default function UserSidebar({ onClose }: UserSidebarProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const { logout, user } = useAuth();
@@ -82,42 +86,52 @@ export default function UserSidebar() {
   };
 
   return (
-    <aside className="w-64 h-screen bg-card border-r border-border flex flex-col sticky top-0">
+    <aside className="w-64 h-screen bg-white border-r border-emerald-100 flex flex-col sticky top-0">
       {/* Logo/Brand */}
-      <div className="p-6 border-b border-border">
+      <div className="p-5 border-b border-emerald-100 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg gold-gradient flex items-center justify-center">
-            <Sparkles className="w-5 h-5 text-primary-foreground" />
+          <div className="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center">
+            <Sparkles className="w-4.5 h-4.5 text-white" />
           </div>
           <div>
-            <h2 className="font-display font-bold text-foreground">User Portal</h2>
-            <p className="text-xs text-muted-foreground">Welcome, {user?.name || 'Explorer'}</p>
+            <h2 className="font-display font-bold text-emerald-900 text-sm">Ek Bhavishya</h2>
+            <p className="text-[11px] text-emerald-600">Welcome, {user?.name || 'Explorer'}</p>
           </div>
         </div>
+        <button onClick={onClose} className="p-1 rounded-md hover:bg-emerald-50 lg:hidden">
+          <X className="w-4 h-4 text-emerald-700" />
+        </button>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto p-3 space-y-4">
+      <nav className="flex-1 overflow-y-auto p-3 space-y-3 scrollbar-thin">
         {navSections.map((section, idx) => (
           <div key={section.title}>
-            {idx > 0 && <Separator className="mb-3" />}
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground px-3 mb-1">{section.title}</p>
+            {idx > 0 && <Separator className="mb-3 bg-emerald-100" />}
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-500 px-3 mb-1">{section.title}</p>
             <div className="space-y-0.5">
               {section.items.map((item) => (
                 <button
                   key={item.path}
-                  onClick={() => navigate(item.path)}
+                  onClick={() => { navigate(item.path); onClose?.(); }}
                   className={cn(
-                    'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all text-left text-sm',
+                    'w-full flex items-center gap-3 px-3 py-2 rounded-lg transition-all text-left text-sm',
                     isActive(item.path)
-                      ? 'bg-primary text-primary-foreground font-medium'
-                      : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                      ? 'bg-emerald-600 text-white font-medium shadow-sm'
+                      : 'text-emerald-700 hover:bg-emerald-50 hover:text-emerald-900'
                   )}
                 >
                   {item.icon}
                   <span className="flex-1">{item.label}</span>
                   {item.badge && (
-                    <Badge variant={isActive(item.path) ? 'secondary' : 'default'} className="h-5 min-w-[20px] px-1.5 text-[10px]">
+                    <Badge
+                      className={cn(
+                        'h-5 min-w-[20px] px-1.5 text-[10px]',
+                        isActive(item.path)
+                          ? 'bg-white/20 text-white border-0'
+                          : 'bg-emerald-100 text-emerald-700 border-0'
+                      )}
+                    >
                       {item.badge}
                     </Badge>
                   )}
@@ -129,10 +143,10 @@ export default function UserSidebar() {
       </nav>
 
       {/* Logout */}
-      <div className="p-4 border-t border-border">
+      <div className="p-4 border-t border-emerald-100">
         <Button
           variant="ghost"
-          className="w-full justify-start gap-3 text-muted-foreground hover:text-destructive"
+          className="w-full justify-start gap-3 text-emerald-600 hover:text-red-600 hover:bg-red-50"
           onClick={handleLogout}
         >
           <LogOut className="w-5 h-5" />

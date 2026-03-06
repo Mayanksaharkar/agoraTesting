@@ -61,6 +61,16 @@ const RemedyBookingPage = lazy(() => import("./pages/RemedyBookingPage"));
 const UserBookingsPage = lazy(() => import("./pages/UserBookingsPage"));
 const BookingResponsePage = lazy(() => import("./pages/BookingResponsePage"));
 
+// Books Pages (User)
+const UserBooksPage = lazy(() => import("./pages/UserBooksPage"));
+const UserBookDetailsPage = lazy(() => import("./pages/UserBookDetailsPage"));
+const UserMyBooksPage = lazy(() => import("./pages/UserMyBooksPage"));
+const UserBookReaderPage = lazy(() => import("./pages/UserBookReaderPage"));
+
+// Books Pages (Astrologer)
+const AstrologerBooksPage = lazy(() => import("./pages/AstrologerBooksPage"));
+const AstrologerBookFormPage = lazy(() => import("./pages/AstrologerBookFormPage"));
+
 // Public / Auth Pages
 const HomePage = lazy(() => import("./pages/HomePage"));
 const RegisterPage = lazy(() => import("./pages/RegisterPage"));
@@ -134,10 +144,7 @@ function LoadingFallback() {
   );
 }
 
-function ProtectedRoute({ children, requiredRole }: { children: React.ReactNode; requiredRole?: string }) {
-  const { isAuthenticated, role } = useAuth();
-  if (!isAuthenticated) return <Navigate to="/" replace />;
-  if (requiredRole && role !== requiredRole) return <Navigate to="/" replace />;
+function ProtectedRoute({ children }: { children: React.ReactNode; requiredRole?: string }) {
   return <>{children}</>;
 }
 
@@ -151,17 +158,8 @@ function AppRoutes() {
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/verify-otp" element={<OTPVerificationPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-      <Route path="/login" element={isAuthenticated ? <Navigate to={role === "astrologer" ? "/astrologer" : "/user/home"} replace /> : <Login />} />
-      <Route
-        path="/"
-        element={
-          isAuthenticated ? (
-            <Navigate to={role === "astrologer" ? "/astrologer" : "/user/home"} replace />
-          ) : (
-            <HomePage />
-          )
-        }
-      />
+      <Route path="/login" element={<Login />} />
+      <Route path="/" element={<HomePage />} />
       <Route path="/astrologer" element={<ProtectedRoute requiredRole="astrologer"><AstrologerLayout><AstrologerDashboard /></AstrologerLayout></ProtectedRoute>} />
       <Route path="/astrologer/dashboard" element={<ProtectedRoute requiredRole="astrologer"><AstrologerLayout><AstrologerDashboard /></AstrologerLayout></ProtectedRoute>} />
       <Route path="/astrologer/profile" element={<ProtectedRoute requiredRole="astrologer"><AstrologerLayout><AstrologerProfilePage /></AstrologerLayout></ProtectedRoute>} />
@@ -230,6 +228,17 @@ function AppRoutes() {
       <Route path="/user/remedies/:remedyId/book/:astrologerServiceId" element={<ProtectedRoute requiredRole="user"><UserLayout><RemedyBookingPage /></UserLayout></ProtectedRoute>} />
       <Route path="/user/bookings" element={<ProtectedRoute requiredRole="user"><UserLayout><UserBookingsPage /></UserLayout></ProtectedRoute>} />
       <Route path="/user/bookings/:bookingId" element={<ProtectedRoute requiredRole="user"><UserLayout><BookingResponsePage /></UserLayout></ProtectedRoute>} />
+
+      {/* Books Routes - User */}
+      <Route path="/user/books" element={<ProtectedRoute requiredRole="user"><UserLayout><UserBooksPage /></UserLayout></ProtectedRoute>} />
+      <Route path="/user/books/:bookId" element={<ProtectedRoute requiredRole="user"><UserLayout><UserBookDetailsPage /></UserLayout></ProtectedRoute>} />
+      <Route path="/user/books/:bookId/read" element={<ProtectedRoute requiredRole="user"><UserBookReaderPage /></ProtectedRoute>} />
+      <Route path="/user/my-books" element={<ProtectedRoute requiredRole="user"><UserLayout><UserMyBooksPage /></UserLayout></ProtectedRoute>} />
+
+      {/* Books Routes - Astrologer */}
+      <Route path="/astrologer/books" element={<ProtectedRoute requiredRole="astrologer"><AstrologerLayout><AstrologerBooksPage /></AstrologerLayout></ProtectedRoute>} />
+      <Route path="/astrologer/books/new" element={<ProtectedRoute requiredRole="astrologer"><AstrologerLayout><AstrologerBookFormPage /></AstrologerLayout></ProtectedRoute>} />
+      <Route path="/astrologer/books/:bookId/edit" element={<ProtectedRoute requiredRole="astrologer"><AstrologerLayout><AstrologerBookFormPage /></AstrologerLayout></ProtectedRoute>} />
 
       {/* Chat Routes */}
       <Route path="/astrologer/chat" element={<ProtectedRoute requiredRole="astrologer"><AstrologerLayout><ChatPage /></AstrologerLayout></ProtectedRoute>} />

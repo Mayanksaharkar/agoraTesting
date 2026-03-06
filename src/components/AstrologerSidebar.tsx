@@ -57,6 +57,7 @@ export default function AstrologerSidebar() {
       items: [
         { label: 'Courses', icon: <Layers className="w-5 h-5" />, path: '/astrologer/courses' },
         { label: 'Blogs', icon: <Notebook className="w-5 h-5" />, path: '/astrologer/blogs' },
+        { label: 'Books', icon: <BookOpen className="w-5 h-5" />, path: '/astrologer/books' },
       ],
     },
     {

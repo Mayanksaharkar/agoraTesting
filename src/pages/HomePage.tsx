@@ -46,11 +46,11 @@ export default function HomePage() {
             <span className="text-xl font-bold font-display">Ek-Bhavishya</span>
           </div>
           <div className="hidden md:flex items-center gap-6 text-sm">
-            <button onClick={() => navigate('/home')} className="text-foreground font-medium">Home</button>
-            <button onClick={() => navigate('/login')} className="text-muted-foreground hover:text-foreground">Astrologers</button>
-            <button onClick={() => navigate('/horoscope')} className="text-muted-foreground hover:text-foreground">Horoscope</button>
-            <button onClick={() => navigate('/shop')} className="text-muted-foreground hover:text-foreground">Shop</button>
-            <button onClick={() => navigate('/login')} className="text-muted-foreground hover:text-foreground">Courses</button>
+            <button onClick={() => navigate('/user/home')} className="text-foreground font-medium">Home</button>
+            <button onClick={() => navigate('/user/astrologers')} className="text-muted-foreground hover:text-foreground">Astrologers</button>
+            <button onClick={() => navigate('/user/horoscope')} className="text-muted-foreground hover:text-foreground">Horoscope</button>
+            <button onClick={() => navigate('/user/shop')} className="text-muted-foreground hover:text-foreground">Shop</button>
+            <button onClick={() => navigate('/user/courses')} className="text-muted-foreground hover:text-foreground">Courses</button>
           </div>
           <div className="flex items-center gap-3">
             <Button variant="ghost" onClick={() => navigate('/login')}>Login</Button>
@@ -77,7 +77,7 @@ export default function HomePage() {
             <Button size="lg" onClick={() => navigate('/register')} className="gold-gradient text-primary-foreground px-8">
               Get Started Free <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
-            <Button size="lg" variant="outline" onClick={() => navigate('/login')}>
+            <Button size="lg" variant="outline" onClick={() => navigate('/user/astrologers')}>
               Talk to Astrologer
             </Button>
           </div>
@@ -100,7 +100,7 @@ export default function HomePage() {
           <p className="text-muted-foreground text-center mb-12">Everything you need for cosmic guidance</p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {services.map(s => (
-              <Card key={s.title} className="cursor-pointer hover:shadow-lg transition-shadow group" onClick={() => navigate('/register')}>
+              <Card key={s.title} className="cursor-pointer hover:shadow-lg transition-shadow group" onClick={() => navigate('/user/astrologers')}>
                 <CardContent className="p-6 text-center">
                   <div className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br ${s.color} mb-4 group-hover:scale-110 transition-transform`}>
                     {s.icon}
@@ -122,13 +122,13 @@ export default function HomePage() {
               <h2 className="text-3xl font-bold font-display">Top Astrologers</h2>
               <p className="text-muted-foreground">Verified & trusted experts</p>
             </div>
-            <Button variant="ghost" onClick={() => navigate('/login')}>
+            <Button variant="ghost" onClick={() => navigate('/user/astrologers')}>
               View All <ChevronRight className="w-4 h-4 ml-1" />
             </Button>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {featuredAstrologers.map(a => (
-              <Card key={a.id} className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer" onClick={() => navigate('/login')}>
+              <Card key={a.id} className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer" onClick={() => navigate('/user/astrologers')}>
                 <CardContent className="p-0">
                   <div className="h-32 bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center relative">
                     <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center text-2xl font-bold">
@@ -162,7 +162,7 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold font-display text-center mb-6">Free Services</h2>
           <div className="flex flex-wrap justify-center gap-3">
             {zodiacSigns.map(z => (
-              <button key={z} onClick={() => navigate('/horoscope')}
+              <button key={z} onClick={() => navigate('/user/horoscope')}
                 className="px-4 py-2 rounded-full border border-border hover:bg-primary hover:text-primary-foreground transition-colors text-sm">
                 {z}
               </button>
